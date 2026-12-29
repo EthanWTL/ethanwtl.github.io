@@ -1,11 +1,9 @@
-// Run loops only for rows that are on screen. A paused page still shows the posters.
+// Only animate visible rows, respecting the visitor's reduced-motion preference.
 const rows = document.querySelectorAll(".examples");
 const visible = new Set();
-const toggle = document.querySelector(".playback");
 const viewer = document.querySelector("#viewer");
 const player = viewer.querySelector("video");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-let paused = motion.matches;
 
 function play(video) {
   video.muted = true;
@@ -15,10 +13,8 @@ function play(video) {
 }
 
 function updatePlayback() {
-  toggle.textContent = paused ? "Play animations" : "Pause animations";
-  toggle.classList.toggle("paused", paused);
   for (const row of rows) {
-    const active = visible.has(row) && !paused && !document.hidden && !viewer.open;
+    const active = visible.has(row) && !motion.matches && !document.hidden && !viewer.open;
     for (const video of row.querySelectorAll("video")) {
       if (active && video.paused) play(video);
       if (!active && !video.paused) video.pause();
@@ -34,15 +30,7 @@ const observer = new IntersectionObserver(entries => {
   updatePlayback();
 });
 rows.forEach(row => observer.observe(row));
-toggle.hidden = false;
-toggle.addEventListener("click", () => {
-  paused = !paused;
-  updatePlayback();
-});
-motion.addEventListener("change", () => {
-  paused = motion.matches;
-  updatePlayback();
-});
+motion.addEventListener("change", updatePlayback);
 document.addEventListener("visibilitychange", updatePlayback);
 updatePlayback();
 

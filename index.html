@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tianlong Wang</title>
-  <link rel="stylesheet" href="styles.css" />
-  <script src="research.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script src="research.js?v=2" defer></script>
 </head>
 <body>
   <main class="container">
@@ -47,10 +47,7 @@
     </section>
 
     <section id="projects" aria-labelledby="current-heading">
-      <div class="research-heading">
-        <h2 id="current-heading">Current Research</h2>
-        <button class="playback" type="button" hidden>Pause animations</button>
-      </div>
+      <h2 id="current-heading">Current Research</h2>
 
       <article class="research-project" id="reel">
         <h3>REEL: REvisit Consistency via External Memory in the Video Generation Loop</h3>
@@ -61,19 +58,19 @@
             <a href="asset/reel/route.mp4" aria-label="Enlarge video — The camera leaves a wooden cabinet behind and returns to it from a new angle.">
               <video muted playsinline loop preload="none" poster="asset/reel/route.webp" src="asset/reel/route.mp4" aria-label="The camera leaves a wooden cabinet behind and returns to it from a new angle."></video>
             </a>
-            <figcaption>Dataset · Return after a detour</figcaption>
+            <figcaption>Dataset<span class="sep"> · </span>Return after a detour</figcaption>
           </figure>
           <figure>
             <a href="asset/reel/rgb.mp4" aria-label="Enlarge video — LaCT reconstructs the room at the requested camera poses from earlier reference frames.">
               <video muted playsinline loop preload="none" poster="asset/reel/rgb.webp" src="asset/reel/rgb.mp4" aria-label="LaCT reconstructs the room at the requested camera poses from earlier reference frames."></video>
             </a>
-            <figcaption>LaCT · RGB from memory</figcaption>
+            <figcaption>LaCT<span class="sep"> · </span>RGB from memory</figcaption>
           </figure>
           <figure>
             <a href="asset/reel/depth.mp4" aria-label="Enlarge video — Depth along each camera ray from the same LaCT memory. Warmer colors indicate greater distance.">
               <video muted playsinline loop preload="none" poster="asset/reel/depth.webp" src="asset/reel/depth.mp4" aria-label="Depth along each camera ray from the same LaCT memory. Warmer colors indicate greater distance."></video>
             </a>
-            <figcaption>LaCT · Predicted depth</figcaption>
+            <figcaption>LaCT<span class="sep"> · </span>Predicted depth</figcaption>
           </figure>
         </div>
       </article>
@@ -86,19 +83,19 @@
             <a href="asset/questionttt/cups.mp4" aria-label="Enlarge video — A sample game illustrates how the cups swap places while a ball remains hidden.">
               <video muted playsinline loop preload="none" poster="asset/questionttt/cups.webp" src="asset/questionttt/cups.mp4" aria-label="A sample game illustrates how the cups swap places while a ball remains hidden."></video>
             </a>
-            <figcaption>Cup task · Tracking a hidden ball</figcaption>
+            <figcaption>Cup task<span class="sep"> · </span>Tracking a hidden ball</figcaption>
           </figure>
           <figure>
             <a href="asset/questionttt/maze.mp4" aria-label="Enlarge video — Four views in a 3D maze, with a reference on the left and the model’s reconstruction on the right.">
               <video muted playsinline loop preload="none" poster="asset/questionttt/maze.webp" src="asset/questionttt/maze.mp4" aria-label="Four views in a 3D maze, with a reference on the left and the model’s reconstruction on the right."></video>
             </a>
-            <figcaption>Maze · Reference and prediction</figcaption>
+            <figcaption>Maze<span class="sep"> · </span>Reference and prediction</figcaption>
           </figure>
           <figure>
             <a href="asset/questionttt/blocks.mp4" aria-label="Enlarge video — A Block World dataset example shows moving objects whose future positions the model must predict.">
               <video muted playsinline loop preload="none" poster="asset/questionttt/blocks.webp" src="asset/questionttt/blocks.mp4" aria-label="A Block World dataset example shows moving objects whose future positions the model must predict."></video>
             </a>
-            <figcaption><a href="https://huggingface.co/datasets/flowm123/blockworld">Block World</a> · Motion prediction task</figcaption>
+            <figcaption><a href="https://huggingface.co/datasets/flowm123/blockworld">Block World</a><span class="sep"> · </span>Motion prediction task</figcaption>
           </figure>
         </div>
       </article>
@@ -117,13 +114,13 @@
             <a href="asset/representations/structure.mp4" aria-label="Enlarge video — A reference room and its 3D structure recovered from the model’s leading principal components.">
               <video muted playsinline loop preload="none" poster="asset/representations/structure.webp" src="asset/representations/structure.mp4" aria-label="A reference room and its 3D structure recovered from the model’s leading principal components."></video>
             </a>
-            <figcaption>3D room · Reference and PCA</figcaption>
+            <figcaption>3D room<span class="sep"> · </span>Reference and PCA</figcaption>
           </figure>
           <figure>
             <a href="asset/representations/motion.mp4" aria-label="Enlarge video — Red marks tokens with high motion scores. The green outline is the reference mask of the drifting car.">
               <video muted playsinline loop preload="none" poster="asset/representations/motion.webp" src="asset/representations/motion.mp4" aria-label="Red marks tokens with high motion scores. The green outline is the reference mask of the drifting car."></video>
             </a>
-            <figcaption>Motion in red · Ground truth in green</figcaption>
+            <figcaption>Motion in red<span class="sep"> · </span>Ground truth in green</figcaption>
           </figure>
         </div>
       </article>
