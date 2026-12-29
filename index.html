@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tianlong Wang</title>
   <link rel="stylesheet" href="styles.css" />
+  <script src="research.js" defer></script>
 </head>
 <body>
   <main class="container">
@@ -19,7 +20,7 @@
             <span class="ico" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5L3 7.5 12 3zm0 7.73l6-3v4.52c0 .9-.5 1.72-1.3 2.15L12 17l-4.7-2.6A2.4 2.4 0 016 12.75V7.73l6 3z"/></svg>
             </span>
-            Ph.D. Student in Data Science, University of Virginia
+            Ph.D. Candidate in Data Science, University of Virginia
           </li>
         </ul>
 
@@ -27,176 +28,201 @@
           <span class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M20 6H4a2 2 0 00-2 2v8a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2zm-1.4 2L12 12.25 5.4 8h13.2zM4 16V9.2l7.4 4.6c.37.23.83.23 1.2 0L20 9.2V16H4z"/></svg>
           </span>
-          <a href="">ethan.wang.cs[at]gmail.com</a>
+          <span>ethan.wang.cs[at]gmail.com</span>
         </div>
 
-        <nav class="contact" aria-label="external links">
+        <nav class="contact" aria-label="CV and profiles">
+          <a href="asset/Tianlong_Wang_CV.pdf" type="application/pdf" aria-label="Curriculum vitae (PDF)">CV</a>
           <a href="https://scholar.google.com/citations?user=3X2_urAAAAAJ&hl=en">Google Scholar</a>
-          <a href="#">GitHub</a>
+          <a href="https://github.com/EthanWTL">GitHub</a>
         </nav>
       </div>
 
-      <img class="portrait" src="asset/tlw.jpg" alt="Portrait of Your Name" />
+      <img class="portrait" src="asset/tlw.jpg" alt="Tianlong Wang" />
     </header>
 
     <section id="about">
       <h2>About</h2>
-      <p><em>Tianlong Wang</em> is a third-year Ph.D. student in the <a href="https://riseai.github.io/">RISE Lab</a> , School of Data Science, University of Virginia, advised by <a href="https://sheng-li.org/"><em>Prof. Sheng Li</em></a>. His research focuses on video generation, world models, and spatial reasoning; current work studies memory for stateful video world models, interaction-aware representations, and physical contact in video generation.</p>
+      <p>I’m a Ph.D. candidate at the University of Virginia’s School of Data Science, advised by <a href="https://sheng-li.org/">Prof. Sheng Li</a> in the <a href="https://riseai.github.io/">RISE Lab</a>. I study how video models remember places, track objects when they disappear from view, and anticipate interactions.</p>
     </section>
 
-    <section id="projects">
-      <h2>Research</h2>
+    <section id="projects" aria-labelledby="current-heading">
+      <div class="research-heading">
+        <h2 id="current-heading">Current Research</h2>
+        <button class="playback" type="button" hidden>Pause animations</button>
+      </div>
 
-      <ul class="list media project-list">
-        <!-- Project 1: native-weight memory (world_model) -->
-        <li class="project-card">
-          <div class="item-body">
-            <div class="project-title">Native-Weight Test-Time Memory for Stateful Video World Models</div>
-            <p>
-              <strong>Native query weights as a state pointer.</strong> We store a video world model's state in its own attention query weights instead of an added module (to our knowledge, the first): two of sixteen query heads per layer are fast weights, the other fourteen a slow fallback.
-              The memory changes only where the model looks, while keys and values keep describing the scene, which also explains its efficiency: 0.98 accuracy at 30 swaps on Shell Game, versus 0.69 reported for LaCT, with about 1/6 of its added parameters and 1/24 of its state.
-            </p>
-            <p>
-              <strong>Regeneration keeps the state consistent.</strong> Without it, the memory slowly drifts and is at chance by about 100 swaps. With regeneration, the model reads its own state before every write by imagining the reveal, deciding where the ball is, then clears its memory and rewrites it from what it imagined.
-              The state stays stationary, so rollouts are in principle unbounded: over 1,000 swaps (200&times; the training horizon, 64 episodes), the memory never lost the ball, in both teacher-forced and fully self-generated rollouts.
-            </p>
-          </div>
+      <article class="research-project" id="reel">
+        <h3>REEL: REvisit Consistency via External Memory in the Video Generation Loop</h3>
+        <div class="affiliation">In collaboration with Adobe</div>
+        <p>To remember places after long detours, REEL updates scene memory through test-time training. We fine-tuned LaCT for geometry-aware novel view synthesis and trained it jointly with Wan on 31K rendered clips in a camera-controlled, causal generation loop. Given prior reference frames, REEL achieved 22.61&nbsp;dB PSNR on revisited regions and 2.84°/s camera rotation error. We then applied Self Forcing for free rollouts.</p>
+        <div class="examples">
+          <figure>
+            <a href="asset/reel/route.mp4" aria-label="Enlarge video — The camera leaves a wooden cabinet behind and returns to it from a new angle.">
+              <video muted playsinline loop preload="none" poster="asset/reel/route.webp" src="asset/reel/route.mp4" aria-label="The camera leaves a wooden cabinet behind and returns to it from a new angle."></video>
+            </a>
+            <figcaption>Dataset · Return after a detour</figcaption>
+          </figure>
+          <figure>
+            <a href="asset/reel/rgb.mp4" aria-label="Enlarge video — LaCT reconstructs the room at the requested camera poses from earlier reference frames.">
+              <video muted playsinline loop preload="none" poster="asset/reel/rgb.webp" src="asset/reel/rgb.mp4" aria-label="LaCT reconstructs the room at the requested camera poses from earlier reference frames."></video>
+            </a>
+            <figcaption>LaCT · RGB from memory</figcaption>
+          </figure>
+          <figure>
+            <a href="asset/reel/depth.mp4" aria-label="Enlarge video — Depth along each camera ray from the same LaCT memory. Warmer colors indicate greater distance.">
+              <video muted playsinline loop preload="none" poster="asset/reel/depth.webp" src="asset/reel/depth.mp4" aria-label="Depth along each camera ray from the same LaCT memory. Warmer colors indicate greater distance."></video>
+            </a>
+            <figcaption>LaCT · Predicted depth</figcaption>
+          </figure>
+        </div>
+      </article>
 
-          <div class="project-media media-grid media-grid-2 media-grid-natural">
-            <figure class="media-item">
-              <img class="media-img" src="asset/shell_game_30swaps.gif" alt="Shell Game rollout over 30 swaps: the attention-only DiT reveals the ball under the wrong cup, the model with native-weight memory under the correct cup" loading="lazy">
-              <figcaption class="media-caption">30 swaps, 6&times; the training horizon: the attention-only DiT loses the ball; native-weight memory still finds it.</figcaption>
-            </figure>
+      <article class="research-project" id="questionttt">
+        <h3>Question TTT: Query-Only TTT Helps Video Models Ask Better Questions</h3>
+        <p>We use memory to help each token decide what to look for before attention. Each token rotates its memory address using world coordinates and time, then refines only its query with the retrieved context. Question TTT tracked a hidden ball through 50 swaps with 97% accuracy in a simplified cup task, recalled 86% of object locations after 1,000 stationary frames in a 3D maze, and predicted object motion over 80 frames with 0.77 pixel-level F1.</p>
+        <div class="examples">
+          <figure>
+            <a href="asset/questionttt/cups.mp4" aria-label="Enlarge video — A sample game illustrates how the cups swap places while a ball remains hidden.">
+              <video muted playsinline loop preload="none" poster="asset/questionttt/cups.webp" src="asset/questionttt/cups.mp4" aria-label="A sample game illustrates how the cups swap places while a ball remains hidden."></video>
+            </a>
+            <figcaption>Cup task · Tracking a hidden ball</figcaption>
+          </figure>
+          <figure>
+            <a href="asset/questionttt/maze.mp4" aria-label="Enlarge video — Four views in a 3D maze, with a reference on the left and the model’s reconstruction on the right.">
+              <video muted playsinline loop preload="none" poster="asset/questionttt/maze.webp" src="asset/questionttt/maze.mp4" aria-label="Four views in a 3D maze, with a reference on the left and the model’s reconstruction on the right."></video>
+            </a>
+            <figcaption>Maze · Reference and prediction</figcaption>
+          </figure>
+          <figure>
+            <a href="asset/questionttt/blocks.mp4" aria-label="Enlarge video — A Block World dataset example shows moving objects whose future positions the model must predict.">
+              <video muted playsinline loop preload="none" poster="asset/questionttt/blocks.webp" src="asset/questionttt/blocks.mp4" aria-label="A Block World dataset example shows moving objects whose future positions the model must predict."></video>
+            </a>
+            <figcaption><a href="https://huggingface.co/datasets/flowm123/blockworld">Block World</a> · Motion prediction task</figcaption>
+          </figure>
+        </div>
+      </article>
 
-            <figure class="media-item">
-              <img class="media-img" src="asset/native_weight_memory.svg" alt="Diagram: in every attention layer only the query projection holds the state, with 2 of 16 heads as fast weights (4 block-diagonal blocks) and 14 slow heads as a fallback, while keys and values keep describing the scene; below, regeneration before every write: write the swap, imagine the reveal, clear the memory, rewrite it from the imagined reveal, then the next swap" loading="lazy">
-              <figcaption class="media-caption">Top: only W<sub>q</sub> holds the state (2 fast heads, 4 block-diagonal blocks, 14 heads as fallback). Bottom: regeneration rewrites the memory from the model's own imagined reveal before every write.</figcaption>
-            </figure>
-          </div>
-        </li>
+      <article class="research-project" id="representations">
+        <h3>Learning Targeted Internal Representation in Visual Transformers</h3>
+        <p>We use variance and alignment losses to make task-relevant features stand out in PCA without a learned probe. Even without a prompt, the target’s features changed before contact. The highlighted object matched the eventual grasp in all 104 trials. The top three principal components recovered this room’s 3D layout with R²&nbsp;=&nbsp;0.96. Changes in token similarity alone segmented the drifting car in this clip with 97.2% AUROC.</p>
+        <div class="examples">
+          <figure>
+            <a href="asset/representations/interaction.mp4" aria-label="Enlarge video — The object about to be grasped turns yellow in the feature map before contact.">
+              <video muted playsinline loop preload="none" poster="asset/representations/interaction.webp" src="asset/representations/interaction.mp4" aria-label="The object about to be grasped turns yellow in the feature map before contact."></video>
+            </a>
+            <figcaption>Grasp target without a prompt</figcaption>
+          </figure>
+          <figure>
+            <a href="asset/representations/structure.mp4" aria-label="Enlarge video — A reference room and its 3D structure recovered from the model’s leading principal components.">
+              <video muted playsinline loop preload="none" poster="asset/representations/structure.webp" src="asset/representations/structure.mp4" aria-label="A reference room and its 3D structure recovered from the model’s leading principal components."></video>
+            </a>
+            <figcaption>3D room · Reference and PCA</figcaption>
+          </figure>
+          <figure>
+            <a href="asset/representations/motion.mp4" aria-label="Enlarge video — Red marks tokens with high motion scores. The green outline is the reference mask of the drifting car.">
+              <video muted playsinline loop preload="none" poster="asset/representations/motion.webp" src="asset/representations/motion.mp4" aria-label="Red marks tokens with high motion scores. The green outline is the reference mask of the drifting car."></video>
+            </a>
+            <figcaption>Motion in red · Ground truth in green</figcaption>
+          </figure>
+        </div>
+      </article>
 
-        <!-- Project 2: PCA-discoverable interaction representations (interaction_aware) -->
-        <li class="project-card">
-          <div class="item-body">
-            <div class="project-title">Learning PCA-Discoverable Interaction Representations</div>
-            <p>
-              <strong>A group-variance loss makes interactions discoverable.</strong> A frozen video model marks an interaction only after it happens: in Wan2.2-5B on CLEVRER and Something-Something V2, an object about to be hit looks like the static objects until the collision.
-              We split the tokens into the object about to be interacted with and everything else, and train with L = 1 &minus; B/T, which raises the between-group variance B relative to the total variance T. This pushes the two groups apart, so the interaction becomes a leading direction that PCA finds on its own, without supervising PCA.
-            </p>
-            <p>
-              <strong>With a prompt it points; without one it anticipates.</strong> On GridGrasp (a gripper grasping one object among look-alikes), B/T before contact rises from 0.04&ndash;0.09 to 0.96&ndash;0.99, and the top PCs single out the object to be grasped.
-              With a text prompt they point at it from the first frame; without a prompt or future frames, they anticipate the action, lighting up objects as the gripper passes and settling on the target as it arrives. The marked object is the one the model believes it will grasp: 104 of 104 in prompt-free generation, and 44 of 44 when it grasps the wrong object.
-            </p>
-          </div>
-
-          <div class="project-media media-grid media-grid-natural">
-            <div class="media-col">
-              <figure class="media-item">
-                <img class="media-img" src="asset/pca_clevrer_collision.gif" alt="CLEVRER collision above the top-3 PCA components of frozen Wan2.2 layer 27 features" loading="lazy">
-                <figcaption class="media-caption">Frozen Wan2.2, CLEVRER: the object about to be hit (cyan) keeps the static-object color until contact.</figcaption>
-              </figure>
-
-              <figure class="media-item">
-                <img class="media-img" src="asset/pca_ssv2_collide.gif" alt="SSv2 video of a hand pushing one cup into another above the top-3 PCA components of frozen Wan2.2 layer 21 features" loading="lazy">
-                <figcaption class="media-caption">Frozen Wan2.2, SSv2: the two cups keep separate colors, even in contact.</figcaption>
-              </figure>
+      <details id="past-research">
+        <summary>Past Research</summary>
+        <ul class="list media project-list">
+          <!-- Contact supervision -->
+          <li class="project-card">
+            <div class="item-body">
+              <div class="project-title">When Less Penetration Means Less Motion: A Study of Contact Supervision in Video Generation</div>
+              <p>
+                Video generators often move objects through obstacles instead of stopping at contact. We built a controlled contact benchmark with 40K rendered furniture-manipulation demonstrations across eight tasks, using known scene geometry to measure where objects stop and to score penetration, early stopping, and correct contact stops.
+                Fine-tuning Wan, Cosmos, and HunyuanVideo on these demonstrations, and trying longer training, failure-targeted data, and stereo input on Wan, reveals a shortcut: penetration drops as objects stop early, even on clear paths.
+                We then render counterfactual videos of the same scenes that differ only in how far the object travels, and train Wan with DPO and contrastive flow matching to prefer the correct motion over penetration and early stopping, cutting penetration from 50.6% to about 39% and raising correct contact stops by 5.6&ndash;6.6 points.
+              </p>
             </div>
 
-            <figure class="media-item">
-              <img class="media-img" src="asset/pca_bt_pushapart.gif" alt="Four identical prisms: in the baseline's top-3 PCA components all four look alike; with the B/T loss the prism to grasp is separated from the others" loading="lazy">
-              <figcaption class="media-caption">Four identical prisms (red: the one to grasp; cyan: the one grasped in the paired video). The baseline's top PCs see four alike; the B/T loss pushes the target apart.</figcaption>
-            </figure>
+            <div class="project-media media-grid media-grid-natural">
+              <figure class="media-item">
+                <img class="media-img" src="asset/contact_benchmark.gif" alt="Ground-truth demonstrations: a blocked push that stops at the table and a free push that slides under it" loading="lazy">
+                <figcaption class="media-caption">Each scene is blocked (stop at contact) or free (finish the motion).</figcaption>
+              </figure>
 
-            <figure class="media-item">
-              <img class="media-img" src="asset/pca_bt_prompt.gif" alt="Same B/T model with future frames hidden: without a prompt the cylinder and cube light up as the gripper passes before the cone does; with the prompt only the cone lights up from the first frame" loading="lazy">
-              <figcaption class="media-caption">Same B/T model, future frames hidden: without a prompt, the cylinder and cube light up as the gripper passes; with the prompt, only the cone, from the first frame.</figcaption>
-            </figure>
-          </div>
-        </li>
+              <figure class="media-item">
+                <img class="media-img" src="asset/contact_tradeoff.png" alt="Scatter of penetration vs. early stops: fine-tuned models lie on a trade-off line; DPO and contrastive flow matching move Wan to less penetration" loading="lazy">
+                <figcaption class="media-caption">Fine-tuned models trade penetration for early stops; counterfactual supervision moves Wan off this trade-off.</figcaption>
+              </figure>
 
-        <!-- Project 3: contact supervision, CVPR 2027 submission (position_geo_obs) -->
-        <li class="project-card">
-          <div class="item-body">
-            <div class="project-title">When Less Penetration Means Less Motion: A Study of Contact Supervision in Video Generation</div>
-            <p>
-              Video generators often move objects through obstacles instead of stopping at contact. We built a controlled contact benchmark with 40K rendered furniture-manipulation demonstrations across eight tasks, using known scene geometry to measure where objects stop and to score penetration, early stopping, and correct contact stops.
-              Fine-tuning Wan, Cosmos, and HunyuanVideo on these demonstrations, and trying longer training, failure-targeted data, and stereo input on Wan, reveals a shortcut: penetration drops as objects stop early, even on clear paths.
-              We then render counterfactual videos of the same scenes that differ only in how far the object travels, and train Wan with DPO and contrastive flow matching to prefer the correct motion over penetration and early stopping, cutting penetration from 50.6% to about 39% and raising correct contact stops by 5.6&ndash;6.6 points.
-            </p>
-          </div>
+              <figure class="media-item">
+                <img class="media-img" src="asset/contact_dpo.gif" alt="The same blocked test scene generated by fine-tuned Wan, which passes through the table, and by Wan after DPO, which stops at contact" loading="lazy">
+                <figcaption class="media-caption">Same blocked test scene: fine-tuned Wan pushes through the table; after DPO it stops at contact.</figcaption>
+              </figure>
+            </div>
+          </li>
 
-          <div class="project-media media-grid media-grid-natural">
-            <figure class="media-item">
-              <img class="media-img" src="asset/contact_benchmark.gif" alt="Ground-truth demonstrations: a blocked push that stops at the table and a free push that slides under it" loading="lazy">
-              <figcaption class="media-caption">Each scene is blocked (stop at contact) or free (finish the motion).</figcaption>
-            </figure>
+          <!-- Camera trajectories -->
+          <li class="project-card">
+            <div class="item-body">
+              <div class="project-title">Evaluating Spatial World Modeling in Video Generators via 3D Camera Trajectory Generation</div>
+              <p>
+                This project studies spatial world modeling in video generators through 3D camera trajectory generation.
+                We build an indoor room-tour dataset from InteriorGS 3D Gaussian Splatting scenes, with floor plans, occupancy maps, and camera-trajectory annotations.
+                Using this benchmark, we capture current video model's performance gap between local perception and spatial relationship abstraction.
+              </p>
+            </div>
 
-            <figure class="media-item">
-              <img class="media-img" src="asset/contact_tradeoff.png" alt="Scatter of penetration vs. early stops: fine-tuned models lie on a trade-off line; DPO and contrastive flow matching move Wan to less penetration" loading="lazy">
-              <figcaption class="media-caption">Fine-tuned models trade penetration for early stops; counterfactual supervision moves Wan off this trade-off.</figcaption>
-            </figure>
+            <!-- Three-up media grid with per-figure captions -->
+            <div class="project-media media-grid">
+              <figure class="media-item">
+                <img loading="lazy" class="media-img" src="asset/output_manual_downsampled.gif" alt="Generated trajectory demo">
+                <figcaption class="media-caption">Rendered Egocentric video in 3DGS.</figcaption>
+              </figure>
 
-            <figure class="media-item">
-              <img class="media-img" src="asset/contact_dpo.gif" alt="The same blocked test scene generated by fine-tuned Wan, which passes through the table, and by Wan after DPO, which stops at contact" loading="lazy">
-              <figcaption class="media-caption">Same blocked test scene: fine-tuned Wan pushes through the table; after DPO it stops at contact.</figcaption>
-            </figure>
-          </div>
-        </li>
+              <figure class="media-item">
+                <img loading="lazy" class="media-img" src="asset/floor_plan_clip_frustum.gif" alt="Scene structure visualization">
+                <figcaption class="media-caption">GT and generate target of the video model.</figcaption>
+              </figure>
 
-        <!-- Project 4 -->
-        <li class="project-card">
-          <div class="item-body">
-            <div class="project-title">Evaluating Spatial World Modeling in Video Generators via 3D Camera Trajectory Generation</div>
-            <p>
-              This project studies spatial world modeling in video generators through 3D camera trajectory generation. 
-              We build an indoor room-tour dataset from InteriorGS 3D Gaussian Splatting scenes, with floor plans, occupancy maps, and camera-trajectory annotations. 
-              Using this benchmark, we capture current video model's performance gap between local perception and spatial relationship abstraction.
-            </p>
-          </div>
+              <figure class="media-item">
+                <img loading="lazy" class="media-img" src="asset/path_world.png" alt="Blender camera rig setup">
+                <figcaption class="media-caption">Pose streams generated by world model</figcaption>
+              </figure>
+            </div>
+          </li>
 
-          <!-- Three-up media grid with per-figure captions -->
-          <div class="project-media media-grid">
-            <figure class="media-item">
-              <img class="media-img" src="asset/output_manual_downsampled.gif" alt="Generated trajectory demo">
-              <figcaption class="media-caption">Rendered Egocentric video in 3DGS.</figcaption>
-            </figure>
+          <!-- ItinBench -->
+          <li class="project-card">
+            <div class="item-body">
+              <div class="project-title">ItinBench: Benchmarking Planning Across Multiple Cognitive Dimensions with Large Language Models</div>
+              <p>
+                Developed ItinBench, a benchmark for evaluating LLM planning across verbal and spatial reasoning. Built a real-world itinerary dataset from Yelp business data and user reviews, and designed an agent evaluation pipeline with tool use and route optimization metrics to measure reasoning quality and planning efficiency.
+              </p>
+            </div>
 
-            <figure class="media-item">
-              <img class="media-img" src="asset/floor_plan_clip_frustum.gif" alt="Scene structure visualization">
-              <figcaption class="media-caption">GT and generate target of the video model.</figcaption>
-            </figure>
+            <!-- Three-up media grid with per-figure captions -->
+            <div class="project-media media-grid">
+              <figure class="media-item">
+                <img loading="lazy" class="media-img" src="asset/itinbench_main_table.png" alt="Optical-flow solution animation">
+                <figcaption class="media-caption">4 level evaluation pipeline.</figcaption>
+              </figure>
 
-            <figure class="media-item">
-              <img class="media-img" src="asset/path_world.png" alt="Blender camera rig setup">
-              <figcaption class="media-caption">Pose streams generated by world model</figcaption>
-            </figure>
-          </div>
-        </li>
-
-        <!-- Project 5 -->
-        <li class="project-card">
-          <div class="item-body">
-            <div class="project-title">ItinBench: Benchmarking Planning Across Multiple Cognitive Dimensions with Large Language Models</div>
-            <p>
-              Developed ItinBench, a benchmark for evaluating LLM planning across verbal and spatial reasoning. Built a real-world itinerary dataset from Yelp business data and user reviews, and designed an agent evaluation pipeline with tool use and route optimization metrics to measure reasoning quality and planning efficiency. 
-            </p>
-          </div>
-
-          <!-- Three-up media grid with per-figure captions -->
-          <div class="project-media media-grid">
-            <figure class="media-item">
-              <img class="media-img" src="asset/itinbench_main_table.png" alt="Optical-flow solution animation">
-              <figcaption class="media-caption">4 level evaluation pipeline.</figcaption>
-            </figure>
-
-            <figure class="media-item">
-              <img class="media-img" src="asset/itinbench_path_correction.png" alt="Static frame of maze trajectory">
-              <figcaption class="media-caption">TSP based algorithm is used to evalaute the plan.</figcaption>
-            </figure>
-          </div>
-        </li>
-      </ul>
+              <figure class="media-item">
+                <img loading="lazy" class="media-img" src="asset/itinbench_path_correction.png" alt="Static frame of maze trajectory">
+                <figcaption class="media-caption">TSP based algorithm is used to evalaute the plan.</figcaption>
+              </figure>
+            </div>
+          </li>
+        </ul>
+      </details>
     </section>
+
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-heading">
+        <h2 id="viewer-title"></h2>
+        <button type="button" aria-label="Close video">×</button>
+      </div>
+      <video controls muted playsinline loop></video>
+    </dialog>
 
     <section id="publications">
       <h2>Publications</h2>

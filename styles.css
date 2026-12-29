@@ -1,16 +1,13 @@
 :root{
   --bg:#ffffff;
   --text:#111827;
-  --muted:#6b7280;
+  --muted:#546276;
+  --accent:#1d6378;
   --line-section:#e5e7eb;
   --line-item:#eef2f7;
-  --link:#0f172a;
-  --portrait: 240px;
+  --link:var(--accent);
+  --portrait: 202px;
 
-  /* Publications-specific sizing (increased) */
-  --pub-thumb: 170px;        /* bigger thumbnail */
-  --pub-min-height: 220px;   /* taller row height */
-  --pub-gap: 20px;           /* larger gap to prevent overlap */
 }
 
 *{box-sizing:border-box}
@@ -25,6 +22,8 @@ body{
   -moz-osx-font-smoothing:grayscale;
 }
 .container{max-width:980px;margin:0 auto;padding:28px 20px}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
 /* Header / Hero */
 .header{
@@ -45,7 +44,7 @@ body{
 .portrait{width:var(--portrait);aspect-ratio:1/1;border-radius:14px;object-fit:cover;flex:0 0 auto}
 
 /* Sections */
-section{margin-top:40px; padding-top:28px; border-top:1px solid var(--line-section)}
+section{margin-top:30px; padding-top:24px; border-top:1px solid var(--line-section)}
 section h2{margin:0 0 12px 0;font-size:20px;letter-spacing:-0.01em}
 p{margin:10px 0}
 
@@ -66,279 +65,183 @@ p{margin:10px 0}
 .ico svg{display:block;width:100%;height:100%;fill:currentColor}
 
 /* Email + Links */
-.email{margin-top:4px}
-.email a{color:var(--link);text-decoration:none}
-.email a:hover{border-bottom:1px solid var(--link)}
-.contact{margin-top:22px;display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto}
-.contact a{font-style:italic;color:var(--link);text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap}
+.edu li, .email{display:flex;align-items:baseline}
+.edu li .ico, .email .ico{align-self:flex-start;flex-shrink:0;margin-top:5px}
+.edu > li{padding:10px 0}
+.contact{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.contact a{font-weight:550;color:var(--link);text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap}
 .contact a:hover{border-bottom-color:var(--link)}
 
-/* Media list (thumb left) */
-.list.media > li{
+/* Publications */
+.pub-list > li {
   display:grid;
-  grid-template-columns: 250px 1fr;
-  gap:20px;                 /* default gap */
+  grid-template-columns:250px minmax(0,1fr);
+  gap:20px;
   align-items:start;
 }
-
-/* Thumbnail */
-.thumb{
-  width:84px;
-  aspect-ratio: 1 / 1;
-  border-radius:10px;
-  object-fit:cover;
-  background:#f3f4f6;
-  box-shadow: 0 0 0 1px rgba(0,0,0,0.04) inset;
-}
-
-/* Content block: strong wrapping + no overflow */
-.item-body{
-  min-width:0;                    /* allow grid child to shrink */
-  overflow-wrap:anywhere;         /* break long words/URLs gracefully */
-  word-break:break-word;          /* fallback */
-  display:block;
-}
-
-/* Projects bits */
-.project-title{font-weight:700}
-.meta{color:var(--muted);font-size:0.95rem}
-
-/* Publications */
+.thumb{width:100%;aspect-ratio:4/3;border-radius:10px;object-fit:contain}
+.item-body{min-width:0;overflow-wrap:anywhere}
 .pub-title{font-weight:600}
 .authors{color:var(--muted)}
 .pub-links{margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
 .pub-links a{color:var(--link);text-decoration:none;border-bottom:1px solid transparent}
 .pub-links a:hover{border-bottom-color:var(--link)}
 
-/* Small screen */
-@media (max-width: 720px){
-  .header{grid-template-columns: 1fr; min-height:auto}
-  .portrait{width:180px}
+
+/* Research */
+.research-heading, .viewer-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
-
-
-/* === Publications: bigger thumb, no overlap, normal gap === */
-
-/* 1) Control only the thumbnail size here */
-:root{
-  --pub-thumb: 300px;   /* ← change this value to make the image larger/smaller */
+.research-heading h2{margin:0}
+.playback, .viewer-heading button {
+  font:inherit;
+  border:none;
+  padding:5px 0;
+  color:var(--muted);
+  background:none;
+  cursor:pointer;
 }
-
-/* 2) Ensure pub rows use a first column as wide as the thumb */
-.pub-list > li{
-  /* keep your existing display:grid from .list.media > li */
-  grid-template-columns: var(--pub-thumb) 1fr;  /* column 1 matches thumb width */
-  /* do NOT increase gap here; keep the default .list.media gap (e.g., 14px) */
+.playback{font-size:13px}
+.playback::before {
+  content:"";
+  display:inline-block;
+  width:3px;
+  height:10px;
+  margin-right:7px;
+  border-inline:2px solid;
 }
-
-/* 3) Make the image fill its grid column so it can't overflow into the text */
-.pub-list{
-  width: 100%;          /* follows the grid column */
-  height: auto;
-  aspect-ratio: 4 / 3;  /* optional: keeps paper-like shape */
-  object-fit: cover;
+.playback.paused::before {
+  width:0;
+  height:0;
+  border:5px solid transparent;
+  border-left:8px solid;
+  margin-right:2px;
 }
-
-/* Thumbnail slot: fixed area, image fits inside without cropping */
-.thumb{
-  width: 100%;
-  aspect-ratio: 4 / 3;   /* keep your slot shape */
-  border-radius: 10px;
-  object-fit: contain;   /* no-crop */
-  background: transparent;   /* ← was #f3f4f6 */
-  box-shadow: none;          /* remove subtle inset line */
+.playback:hover, .viewer-heading button:hover {color:var(--accent)}
+.research-project {
+  padding-block:24px 30px;
+  border-bottom:1px solid var(--line-section);
 }
-
-/* 4) Strong wrapping so long titles/links never run off the right edge */
-.item-body{
-  min-width: 0;             /* critical for grid children */
-  overflow-wrap: anywhere;
-  word-break: break-word;
+.research-project h3, .project-title {
+  margin:0;
+  font-size:1.12rem;
+  font-weight:650;
+  line-height:1.4;
+  letter-spacing:-.012em;
+  text-wrap:balance;
 }
-
-
-/* === Projects: stack text (top) and figure(s) (bottom) === */
-#projects .project-list > li {
-  /* override the site-wide .list.media grid */
-  display: flex;
-  flex-direction: column;
-  gap: 12px;                    /* space between text and media */
-  padding: 16px 0;              /* keep your existing rhythm */
+.affiliation {
+  margin-top:4px;
+  color:var(--accent);
+  font-size:.9rem;
+  font-weight:500;
 }
-
-#projects .project-title { 
-  font-weight: 700; 
-  margin-bottom: 4px; 
+.research-project p {margin:9px 0 17px}
+.examples, .media-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:start;
+  width:100%;
 }
-
-#projects .project-media {
-  width: 100%;
+figure {margin:0; min-width:0}
+.examples figure > a {
+  display:block;
+  border-radius:7px;
+  cursor:zoom-in;
+  background:#f4f6f9;
+  overflow:hidden;
 }
-
-#projects .project-media .thumb {
-  width: 100%;
-  /* pick the slot shape you prefer; 16/9 is common for figures/video */
-  aspect-ratio: 16 / 9;
-  object-fit: contain;          /* no-crop fit; switch to 'cover' if you want edge-to-edge fill */
-  border-radius: 10px;
-  background: transparent;      /* keep the box invisible */
-  box-shadow: none;
+.examples figure > a:hover {outline:2px solid var(--accent);outline-offset:2px}
+.examples video, .media-img {
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:contain;
 }
-
-/* Optional: if you ever add multiple images/videos per project, 
-   a simple grid lays them out nicely. Comment out if not needed. */
-#projects .project-media > * {
-  display: block;
+.media-grid-natural .media-img {aspect-ratio:auto}
+figcaption {
+  margin-top:7px;
+  font-size:.85rem;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.4;
+  text-wrap:balance;
 }
-#projects .project-media.media-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+#viewer {
+  padding:12px 18px 18px;
+  width:min(90vw,850px);
+  border:0;
+  border-radius:12px;
+  color:var(--text);
+  background:white;
 }
-
-@media (max-width: 720px) {
-  #projects .project-list > li { gap: 10px; }
-  #projects .project-media .thumb { aspect-ratio: 16 / 9; }
+#viewer::backdrop {background:rgb(7 14 25 / 70%)}
+#viewer h2 {margin:0;font-size:1rem;font-weight:550}
+.viewer-heading {margin-bottom:10px}
+.viewer-heading button {font-size:26px;line-height:1;min-width:34px}
+#viewer video {width:100%;max-height:72vh;display:block;background:#10111a}
+#past-research summary {
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  list-style:none;
+  font-size:1.25rem;
+  font-weight:700;
+  letter-spacing:-.01em;
+  padding-block:22px;
 }
-
-/* Responsive media grid: 3-up, then 2-up, then 1-up on small screens */
-#projects .project-media.media-grid {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(3, 1fr);  /* 3 in a row by default */
+#past-research summary::-webkit-details-marker {display:none}
+#past-research summary::after {
+  content:"";
+  width:9px;
+  height:9px;
+  margin-right:6px;
+  border-right:2px solid;
+  border-bottom:2px solid;
+  transform:rotate(45deg);
+  color:var(--accent);
 }
-
-/* Make sure media fits nicely */
-#projects .project-media.media-grid .media-item {
-  width: 100%;
-  height: auto;             /* natural height */
-  aspect-ratio: 16 / 9;     /* pick a slot shape you like (e.g., 4/3, 1/1) */
-  object-fit: contain;      /* no-crop fit; use 'cover' for edge-to-edge */
-  border-radius: 10px;
-  background: transparent;  /* invisible box */
-  display: block;
+#past-research[open] summary::after {transform:rotate(225deg)}
+#past-research summary:hover {color:var(--accent)}
+#past-research .project-card {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:18px 0 26px;
 }
-
-/* Tablet: 2 per row */
-@media (max-width: 1024px) {
-  #projects .project-media.media-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+#publications {margin-top:0}
+@media (max-width:720px) {
+  .container {padding:20px}
+  .header {gap:4px 12px;min-height:0;grid-template-columns:minmax(0,1fr) auto}
+  .header .info {display:contents}
+  .name {align-self:end;line-height:1.2}
+  .portrait {width:clamp(75px,22vw,116px);grid-column:2;grid-row:1/3}
+  .key-terms {align-self:start;line-height:1.5;margin:2px 0;text-wrap:balance}
+  .edu, .contact, .email {grid-column:1/-1}
+  .edu > li {padding:12px 0 4px}
+  .edu, .email {font-size:15px}
+  .contact {margin-top:10px}
+  section {margin-top:26px;padding-top:20px}
+  .pub-list > li {grid-template-columns:1fr;gap:8px}
+  .pub-list .thumb {width:min(260px,100%);margin:auto}
+  .research-project h3 {font-size:1.06rem}
+  .examples, .media-grid {grid-template-columns:1fr;gap:19px}
+  .examples figure {width:min(100%,460px);margin-inline:auto}
+  .research-project {padding-block:20px 25px}
 }
-
-/* Mobile: 1 per row */
-@media (max-width: 640px) {
-  #projects .project-media.media-grid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width:390px) {
+  .container {padding:16px}
+  .research-heading {flex-wrap:wrap;gap:3px 12px}
+  .playback {font-size:12px}
 }
-
-/* === Figure captions for 3-up project media === */
-
-/* Make each grid cell a figure that stacks image + caption */
-#projects .project-media.media-grid .media-item {
-  margin: 0;                        /* reset default figure margin */
-  display: flex;
-  flex-direction: column;
-  gap: 6px;                         /* space between image and caption */
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;               /* override any inherited ratio */
-  background: transparent;
-}
-
-#projects .project-media.media-grid .media-item-wide {
-  grid-column: span 2;
-}
-
-@media (max-width: 640px) {
-  #projects .project-media.media-grid .media-item-wide {
-    grid-column: auto;
-  }
-}
-
-/* The actual media (image/video) */
-#projects .project-media .media-img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;             /* keep a consistent slot */
-  object-fit: contain;               /* avoid cropping */
-  border-radius: 10px;
-  display: block;
-  background: transparent;
-}
-
-#projects .project-media.media-grid .media-item-wide .media-img {
-  aspect-ratio: auto;               /* keep the figure's own shape */
-}
-
-/* Figure that keeps its own shape, centered next to a taller neighbor */
-#projects .project-media.media-grid .media-item-natural {
-  align-self: center;
-}
-
-#projects .project-media.media-grid .media-item-natural .media-img {
-  aspect-ratio: auto;
-}
-
-/* Feature layout: two stacked small figures on the left, large diagram on the right */
-#projects .project-media.media-grid.media-grid-feature {
-  grid-template-columns: 1fr 3fr;
-}
-
-#projects .project-media.media-grid-feature .media-stack {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  min-width: 0;
-  align-self: stretch;
-}
-
-#projects .project-media.media-grid.media-grid-feature .media-item-wide {
-  grid-column: auto;
-}
-
-@media (max-width: 640px) {
-  #projects .project-media.media-grid.media-grid-feature {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Two figures per row (one result + one diagram, or two results) */
-#projects .project-media.media-grid.media-grid-2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-/* Figures keep their own shape (no 16:9 letterboxing) and line up at the top */
-#projects .project-media.media-grid.media-grid-natural {
-  align-items: start;
-}
-
-#projects .project-media.media-grid.media-grid-natural .media-img {
-  aspect-ratio: auto;
-}
-
-/* Several figures stacked in one grid column */
-#projects .project-media.media-grid .media-col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-}
-
-@media (max-width: 640px) {
-  #projects .project-media.media-grid.media-grid-2 {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Caption styling */
-#projects .project-media .media-caption {
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: var(--muted);
-  text-align: center;               /* simple, clean look */
+@media print {
+  .playback {display:none}
+  .research-project {break-inside:avoid}
 }
 
 
